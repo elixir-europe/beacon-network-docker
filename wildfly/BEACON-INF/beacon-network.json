@@ -6,6 +6,7 @@
   "https://remote.iislafe.san.gva.es/api",
   "https://bioinfo.cnic.es/chipdb/api",
   "https://beacon2.iisbiobizkaia.eus/api",
-  "https://af-ega-beacon-demo.ega-archive.org/api"
+  "https://af-ega-beacon-demo.ega-archive.org/api",
+  "https://beacon-omop.clinic.cat/api"
 ]
 
