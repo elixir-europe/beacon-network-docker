@@ -1,0 +1,4 @@
+{
+  "oidcUrl": "https://auth.impact-data.bsc.es/realms/impact-data",
+  "oidcClientId": "impact-beacon-network-ui"
+}

@@ -1,0 +1,30 @@
+{
+  "response": {
+    "endpointSets": {
+      "individual": {
+        "entryType": "individual",
+        "rootUrl": "/individuals"
+      },
+      "biosample": {
+        "entryType": "biosample",
+        "rootUrl": "/biosamples"
+      },
+      "genomicVariant": {
+        "entryType": "genomicVariant",
+        "rootUrl": "/g_variants"
+      },
+      "run": {
+        "entryType": "run",
+        "rootUrl": "/runs"
+      },
+      "dataset": {
+        "entryType": "dataset",
+        "rootUrl": "/datasets"
+      },
+      "cohort": {
+        "entryType": "cohort",
+        "rootUrl": "/cohorts"
+      }
+    }
+  }
+}

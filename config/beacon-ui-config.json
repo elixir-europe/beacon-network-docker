@@ -1,0 +1,179 @@
+{
+  "beaconType": "networkBeacon",
+  "apiUrl": "https://beacons.impact-data.bsc.es/api",
+  "apiUrlNetwork": "https://beacons.impact-data.bsc.es/beacon-network/v2.0.0",
+  "apiUrlSingle": "https://beacon-spain.ega-archive.org/api",
+  "assemblyId": ["GRCh38", "GRCh37", "NCBI36"],
+  "oidcUrl": "https://auth.impact-data.bsc.es/realms/impact-data",
+  "oidcClientId": "impact-beacon-network-ui",
+  "loginRequired": false,
+  "appUrl": "https://beacons.impact-data.bsc.es/",
+  "omop": true,
+  "hpo": true,
+
+  "variationType": [
+    "DEL (Copy Number Loss)",
+    "SNP (Single Nucleotide Polymorphism)",
+    "DUP",
+    "BND"
+  ],
+  "ui": {
+    "title": "IMPaCT Beacon Network Browser",
+    "entryTypesOrder": [
+      "individuals",
+      "g_variants",
+      "biosamples",
+      "runs",
+      "analyses",
+      "cohorts",
+      "datasets"
+    ],
+    "showExternalNavBarLink": false,
+
+    "showAboutPage": true,
+    "showContactPage": true,
+    "colors": {
+      "primary": "#023452",
+      "darkPrimary": "#023452",
+      "secondary": "#f47d20",
+      "tertiary": "#bebf32"
+    },
+
+    "logos": {
+      "main": "/assets/logos/impact/main.svg",
+      "founders": [
+        "/assets/logos/impact/founder1.svg",
+        "/assets/logos/impact/founder2.svg",
+        "/assets/logos/impact/founder3.svg",
+        "/assets/logos/impact/founder4.svg"
+      ]
+    },
+    "commonFilters": {
+      "filterCategories": ["Demographics", "Cancer", "COVID"],
+      "filterLabels": {
+        "Demographics": [
+          {
+            "label": "Gender",
+            "type": "gender-select",
+            "options": [
+              { "label": "Female", "key": "Gender:F" },
+              { "label": "Male", "key": "Gender:M" },
+              { "label": "Unknown", "key": "Gender:U" }
+            ]
+          },
+          {
+            "key": "ageOfOnset",
+            "id": "ageOfOnset",
+            "label": "Age Of Onset",
+            "type": "alphanumeric",
+            "valueType": "integer"
+          },
+          {
+            "key": "LOINC:29463-7",
+            "id": "LOINC:29463-7",
+            "label": "Weight",
+            "type": "alphanumeric",
+            "valueType": "decimal",
+            "unit": "kg"
+          },
+          {
+            "key": "LOINC:8302-2",
+            "id": "LOINC:8302-2",
+            "label": "Height",
+            "type": "alphanumeric",
+            "valueType": "decimal",
+            "unit": "cm"
+          }
+        ],
+        "Cancer": [
+          {
+            "key": "NCIT:C4910",
+            "label": "Colon adenocarcinoma",
+            "type": "ontology",
+            "id": "NCIT:C4910",
+            "scopes": ["observed", "unobserved"]
+          },
+          {
+            "key": "NCIT:C4872",
+            "label": "Breast Cancer",
+            "type": "ontology",
+            "id": "NCIT:C4872",
+            "scopes": ["individual", "biosample", "cohort"]
+          },
+          {
+            "key": "NCIT:C15313",
+            "label": "Radiation therapy",
+            "type": "ontology",
+            "id": "NCIT:C15313",
+            "scopes": ["cohorts"]
+          },
+          {
+            "key": "NCIT:C15632",
+            "label": "Chemotherapy",
+            "type": "ontology",
+            "id": "NCIT:C15632",
+            "scopes": ["run", "individual", "cohort"]
+          },
+          {
+            "key": "NCIT:C27966",
+            "label": "Tumor stage I",
+            "type": "ontology",
+            "id": "NCIT:C27966"
+          },
+          {
+            "key": "NCIT:C65110",
+            "label": "Oxaliplatin",
+            "type": "ontology",
+            "id": "NCIT:C65110"
+          }
+        ],
+        "COVID": [
+          {
+            "key": "SNOMED:840539006",
+            "label": "COVID-19",
+            "type": "ontology",
+            "id": "NCIT:C171222"
+          },
+          {
+            "key": "NCIT:C2851",
+            "label": "Immunocompromised",
+            "type": "ontology",
+            "id": "NCIT:C2851"
+          },
+          {
+            "key": "SNOMED:195967001",
+            "label": "Asthma",
+            "type": "ontology",
+            "id": "NCIT:C2985"
+          },
+          {
+            "key": "NCIT:C25179",
+            "label": "Hospitalization",
+            "type": "ontology",
+            "id": "NCIT:C25179"
+          },
+          {
+            "key": "NCIT:C38097",
+            "label": "Intubation",
+            "type": "ontology",
+            "id": "NCIT:C38097"
+          },
+          {
+            "key": "NCIT:C25463",
+            "label": "Intensive Care Unit Stay",
+            "type": "ontology",
+            "id": "NCIT:C25463"
+          }
+        ]
+      }
+    },
+    "genomicAnnotations": {
+      "visibleGenomicCategories": [
+        "SNP Examples",
+        "CNV Examples",
+        "Protein Examples",
+        "Molecular Effect"
+      ]
+    }
+  }
+}

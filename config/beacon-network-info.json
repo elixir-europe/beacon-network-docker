@@ -25,7 +25,7 @@
         "alternativeUrl": "https://inb.bsc.es",
         "apiVersion": "v2.0.0",
         "beaconId": "es.elixir.bsc.beacon-network",
-        "createDateTime": "2022-04-12T00:00:00",
+        "createDateTime": "2026-12-04T00:00:00",
         "datasets": [],
         "description": "Java Beacon Network 2.0 implementation",
         "environment": "dev",
@@ -37,13 +37,13 @@
             "description": "",
             "id": "www.bsc.es",
             "info": {
-                "updateDateTime": "2023-08-17"
+                "updateDateTime": "2026-12-04"
             },
             "logoUrl": "",
             "name": "",
             "welcomeUrl": "http://www.bsc.es"
         },
-        "updateDateTime": "2022-04-12T00:00:00",
+        "updateDateTime": "2026-12-04T00:00:00",
         "version": "v2",
         "welcomeUrl": ""
     }

@@ -1,4 +1,4 @@
-# ELIXIR Beacon v2 Network with Docker
+# IMPaCT Beacon v2 Network with Docker
 
 This repository serves for deploying both Frontend and Backend with Docker.
 
@@ -7,7 +7,7 @@ This repository serves for deploying both Frontend and Backend with Docker.
 Download the code from this [repository](https://github.com/elixir-europe/beacon-network-docker.git),
 
 ```
-git clone https://github.com/elixir-europe/beacon-network-docker.git
+git clone -b impact2-omop https://github.com/elixir-europe/beacon-network-docker.git
 cd beacon-network-docker
 ```
 
@@ -42,7 +42,9 @@ Run [docker compose](https://docs.docker.com/compose/) to build and start the co
  docker compose up -d
 ```
  
-Congrats! You have created Beacon Network FrontEnd in [http://localhost:8080/](http://localhost:8080/) and the backend in [http://localhost:8080/beacon-network/v2.0.0/](http://localhost:8080/beacon-network/v2.0.0/). Adjust the URLs based on your setup.
+Congrats! You have created Beacon Network FrontEnd in [http://localhost:8080/](http://localhost:8080/) and 
+the backend in [http://localhost:8080/beacon-network/v2.0.0/](http://localhost:8080/beacon-network/v2.0.0/). 
+Adjust the URLs based on your setup.
 
 
 ## Add/Remove Beacons from the network
@@ -53,11 +55,12 @@ The structure of this JSON file should be an array containing the URL of the val
 
 ```
 [
-	"your.beacon.url/api"
+    "your.beacon.url/api"
 ]
 ```
 
-After adding the URL to the `beacon-network.json` file, the Beacon Network will automatically fetch the new Beacon, ensuring its integration into the network. This process facilitates the incorporation of Beacons into the ELIXIR Beacon Network.
+After adding the URL to the `beacon-network.json` file, the Beacon Network will automatically fetch the new Beacon, ensuring its integration into the network. 
+This process facilitates the incorporation of Beacons into the ELIXIR Beacon Network.
 
 To remove the Beacon, you just need to remove the URL from the `beacon-network.json` file. 
 
@@ -72,4 +75,5 @@ Recreate and rebuild the containers with the new image:
 ```
 docker-compose up --force-recreate --build -d
 ```
-These commands will download the latest image for the EBN and recreate the containers using the new image. The `--force-recreate` flag ensures that the containers are recreated even if they are already running, and the `--build` flag rebuilds the containers if necessary. The `-d flag runs the containers in detached mode.
+These commands will download the latest image for the EBN and recreate the containers using the new image. 
+The `--force-recreate` flag ensures that the containers are recreated even if they are already running, and the `--build` flag rebuilds the containers if necessary. The `-d flag runs the containers in detached mode.

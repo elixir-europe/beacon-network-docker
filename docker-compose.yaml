@@ -1,68 +1,87 @@
-version: '3.8'
-
 networks:
-  beacon-network:
+  beacon-net1:
+    driver: bridge
+    driver_opts:
+      com.docker.network.driver.mtu: 1442
 
 x-environment: &env
   - POSTGRES_USER=postgres
   - POSTGRES_PASSWORD=postgres
   - POSTGRES_BN_DATABASE=beacon-network
-  - BEACON_NETWORK_CONFIG_DIR=/wildfly/BEACON-INF
+  - BEACON_NETWORK_CONFIG_DIR=/config
   - BEACON_NETWORK_DB_CONNECTION_URL=jdbc:postgresql://postgres:5432/beacon-network
   - BEACON_NETWORK_DB_USERNAME=beacon
   - BEACON_NETWORK_DB_PASSWORD=beacon
-  - JBOSS_JAVA_SIZING=-XX:+UseContainerSupport -XX:MaxRAMPercentage=70.0 -Xms128m
+#  - BEACON_NETWORK_OIDC_ENDPOINT=
+#  - BEACON_NETWORK_CLIENT_ID=
+#  - BEACON_NETWORK_CLIENT_SECRET=
+#  - BEACON_NETWORK_TOKEN_ISSUER=
+#  - BEACON_NETWORK_TOKEN_AUDIENCE=
+#  - BEACON_NETWORK_TOKEN_AUDIENCE_API_URI_CHECK=true
+  - BEACON_NETWORK_LOG_LEVEL=REQUESTS
+#  - BEACON_NETWORK_LOG_FILE=/tmp/beacon-network.log
+#  - BN_LOG_FILE_MIN_ROWS=100000
+#  - BN_LOG_FILE_MAX_ROWS=200000
+#  - BN_MAX_LOG_FILES=3
+  - BEACON_NETWORK_DISCARD_REQUEST_TIMEOUT=120
+  - JBOSS_JAVA_SIZING=-XX:+UseContainerSupport -XX:MaxRAMPercentage=20.0 -Xms128m
+  - JAVA_OPTS_APPEND=-XX:-UseBASE64Intrinsics
+  - TZ=Europe/Madrid
+
 services:
   postgres:
-    image: postgres:16.0-alpine
-    container_name: "bn-db"
+    image: postgres:18
+    container_name: "postgress"
     restart: always
     environment: *env
     volumes:
-      - ./postgresql/data:/var/lib/postgresql/data
+      - ./postgresql/data:/var/lib/postgresql/18/docker
       - ./postgresql/init.sh:/docker-entrypoint-initdb.d/init.sh:ro
     networks:
-      - beacon-network
-  wildfly:
-    image: ghcr.io/elixir-europe/beacon-network-backend:latest
-    container_name: "bn-server"
+      - beacon-net1
+
+  beacon-network:
+    image: ghcr.io/elixir-europe/beacon-network-backend:v0.0.16
+    container_name: 'beacon-network-v2'
     depends_on:
       - postgres
     restart: always
     volumes:
-      - ./wildfly/BEACON-INF:/wildfly/BEACON-INF
-    hostname: wildfly
+      - ./config:/config:ro
+      - ./tmp:/tmp
+      - ./beacon-network.log:/tmp/beacon-network.log
+    hostname: 'beacon-network'
     networks:
-      - beacon-network
-    expose:
+      -  beacon-net1
+    ports:
       - '8080'
     environment: *env
 
   frontend:
-    image: ghcr.io/elixir-europe/beacon-network-ui:latest
-    command: node /opt/yarn-v1.22.19/bin/yarn.js start
-    hostname: frontend
-    container_name: "bn-ui"
-    environment:
-      - CHOKIDAR_USEPOLLING=true
-    networks:
-      - beacon-network
-    expose:
-      - '3000'
-    stdin_open: true
-    volumes:
-      - ./frontend/.env:/frontend/.env
-      - ./frontend/config.json:/frontend/src/config.json
-
-  nginx:
-    image: nginx
-    container_name: "bn-proxy"
+    image:  ghcr.io/elixir-europe/beacon-ui:v1.1.23-omop
+    container_name: 'frontend'
     depends_on:
-      - wildfly
+      - beacon-network
     restart: always
     volumes:
-      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./config/beacon-ui-config.json:/usr/share/nginx/html/config/config.json:ro
+      - ./config/beacon-ui-oidc-config.json:/usr/share/nginx/html/config/config-oidc.json:ro
+      - ./impact-logos/logos:/usr/share/nginx/html/assets/logos/impact:ro
+      - ./impact-logos/favicon.ico:/usr/share/nginx/html/assets/logos/favicon.ico:ro
+    hostname: 'frontend'
     networks:
+      -  beacon-net1
+    ports:
+      - '3000:3000'
+  nginx:
+    image: nginx
+    container_name: 'nginx'
+    depends_on:
       - beacon-network
+    restart: always
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+    networks:
+      - beacon-net1
     ports:
       - '8080:8080'
