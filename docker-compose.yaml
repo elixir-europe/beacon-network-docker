@@ -12,6 +12,7 @@ x-environment: &env
   - BEACON_NETWORK_DB_USERNAME=beacon
   - BEACON_NETWORK_DB_PASSWORD=beacon
   - JBOSS_JAVA_SIZING=-XX:+UseContainerSupport -XX:MaxRAMPercentage=70.0 -Xms128m
+  - BEACON_NETWORK_DISCARD_REQUEST_TIMEOUT=12
 services:
   postgres:
     image: postgres:16.0-alpine
