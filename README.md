@@ -1,75 +1,52 @@
-# ELIXIR Beacon v2 Network with Docker
+# IMPaCT Beacon v2 Network with Docker
 
-This repository serves for deploying both Frontend and Backend with Docker.
+This repository serves for deploying just the Backend with Docker.
 
-## Deploy
+## Deploy the backend
 
 Download the code from this [repository](https://github.com/elixir-europe/beacon-network-docker.git),
 
 ```
-git clone https://github.com/elixir-europe/beacon-network-docker.git
+git clone -b impact https://github.com/elixir-europe/beacon-network-docker.git
 cd beacon-network-docker
 ```
-
-Please first create a .env file inside the frontend folder so that you can modify some variables. Take into account that the file below will not be copied to GitHub as it contains keys and for security reasons it should ignored: 
-
-```bash
-REACT_APP_CLIENT_ID="ID of your LS Login"
-REACT_APP_CLIENT_SECRET="password of your LS Login"
-REACT_APP_KEYCLOAK_CLIENT_SECRET="password of your Keycloak login"
-REACT_APP_KEYCLOAK_CLIENT_ID='ID of your Keycloak login'
-REACT_APP_KEYCLOAK_CLIENT_REALM='REALM of your Keycloak login'
-```
-
-You will need to have created your Life Science and Keycloak environments before.
-Tip: for Life Science environment, please first [create a user](https://lifescience-ri.eu/ls-login/users/how-to-get-and-use-life-science-id.html) . After that you will need to register a service registry in order to be able to administrate your logins. Please go [here](https://services.aai.lifescience-ri.eu/spreg/) and ask for a New Service - type OIDC -.
-
-Then please edit the file `config.json`, which can be found inside folder [frontend/](frontend/). You need to decide where you want the UI to point to when making requests. Find below an example:
-
- ```bash
-{
-   "API_URL": "https://yourAPIdomain.com/beacon-network/v2.0.0",
-   "REDIRECT_URL": "https://yourUIdomain.com",
-   "KEYCLOAK_URL": "https://yourKEYCLOAKdomain.com"
- }
-```
-
-Then, replace [http://localhost:8080/beacon-network/v2.0.0](http://localhost:8080/beacon-network/v2.0.0) and the other URLs with the appropriate URL where your backend is hosted.
 
 Run [docker compose](https://docs.docker.com/compose/) to build and start the containers:
 
 ``` 
- docker compose up -d
+ docker compose up -d --build
 ```
  
-Congrats! You have created Beacon Network FrontEnd in [http://localhost:8080/](http://localhost:8080/) and the backend in [http://localhost:8080/beacon-network/v2.0.0/](http://localhost:8080/beacon-network/v2.0.0/). Adjust the URLs based on your setup.
-
+Congrats! You have created Beacon Network Backend in [http://localhost:8091/beacon-network/v2.0.0/](http://localhost:8091/beacon-network/v2.0.0/).
 
 ## Add/Remove Beacons from the network
 
-You must add the Beacon's URL to the `wildfly/BEACON-INF/beacon-network.json` file. 
+The [docker-compose.yaml](./docker-compose.yaml) recipe defines `BEACON_NETWORK_CONFIG_DIR=/wildfly/BEACON-INF` environment variable that
+points the Beacon Network server to the ./config directory as a source for its configuration files.
 
-The structure of this JSON file should be an array containing the URL of the validated Beacon, like this:
+The file [beacon-network.json](./wildfly/BEACON-INF/beacon-network.json) contains a list of IMPaCT Data 2 Beacons included into the network.
 
 ```
 [
-	"your.beacon.url/api"
+  "https://csvs.clinbioinfosspa.es/beacon/v2/api",
+  "https://impact-beacon.nasertic.es/api",
+  "https://playground.rd-connect.eu/beacon2/api",
+  "https://impact-beaconped.nasertic.es/api",
+  "https://remote.iislafe.san.gva.es/api",
+  "https://bioinfo.cnic.es/chipdb/api",
+  "https://beacon2.iisbiobizkaia.eus/api",
+  "https://af-ega-beacon-demo.ega-archive.org/api",
+  "https://beacon-omop.clinic.cat/api",
+  "https://beacon.idisba.cloud/api"
 ]
 ```
+**N.B.** Because of strict security, some of these endpoints wont be accessible outside the allowed (IMPaCT Data 2) Beacon Network.
 
-After adding the URL to the `beacon-network.json` file, the Beacon Network will automatically fetch the new Beacon, ensuring its integration into the network. This process facilitates the incorporation of Beacons into the ELIXIR Beacon Network.
+Beacon Network server detects changes on this configuration files, so there is no need to restart the server to apply the changes.
+To remove the Beacon, you just need to remove the URL from the `beacon-network.json` file.
 
-To remove the Beacon, you just need to remove the URL from the `beacon-network.json` file. 
+For detailed Beacon Network Backend configuration instructions, please refer to the [beacon-network-backend](https://github.com/elixir-europe/beacon-network-backend) documentation
 
-# Update the EBN
+## Deploy the frontend
 
-To update the ELIXIR Beacon Network (EBN) with a new image, follow these steps:
-Pull the latest image:
-```
-docker-compose pull
-```
-Recreate and rebuild the containers with the new image:
-```
-docker-compose up --force-recreate --build -d
-```
-These commands will download the latest image for the EBN and recreate the containers using the new image. The `--force-recreate` flag ensures that the containers are recreated even if they are already running, and the `--build` flag rebuilds the containers if necessary. The `-d flag runs the containers in detached mode.
+Follow the instructions from this [README](https://github.com/EGA-archive/beacon-template-ui/blob/impact-network-ui/README.md)
