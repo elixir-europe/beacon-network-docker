@@ -1,4 +1,5 @@
 [
   "https://beacon-omop.clinic.cat/api",
-  "https://beacon.idisba.cloud/api"
+  "https://beacon.idisba.cloud/api",
+  "https://unicas.imib.es/beacon-network-omop/api"
 ]

@@ -58,7 +58,7 @@ services:
     environment: *env
 
   frontend:
-    image:  ghcr.io/elixir-europe/beacon-ui:v1.1.23-omop
+    image:  ghcr.io/elixir-europe/beacon-ui:v1.1.26-omop
     container_name: 'frontend'
     depends_on:
       - beacon-network

@@ -3,14 +3,17 @@
   "apiUrl": "https://beacons.impact-data.bsc.es/api",
   "apiUrlNetwork": "https://beacons.impact-data.bsc.es/beacon-network/v2.0.0",
   "apiUrlSingle": "https://beacon-spain.ega-archive.org/api",
-  "assemblyId": ["GRCh38", "GRCh37", "NCBI36"],
+  "assemblyId": [
+    "GRCh38",
+    "GRCh37",
+    "NCBI36"
+  ],
   "oidcUrl": "https://auth.impact-data.bsc.es/realms/impact-data",
   "oidcClientId": "impact-beacon-network-ui",
   "loginRequired": false,
   "appUrl": "https://beacons.impact-data.bsc.es/",
   "omop": true,
   "hpo": true,
-
   "variationType": [
     "DEL (Copy Number Loss)",
     "SNP (Single Nucleotide Polymorphism)",
@@ -29,16 +32,35 @@
       "datasets"
     ],
     "showExternalNavBarLink": false,
-
     "showAboutPage": true,
-    "showContactPage": true,
+    "about": {
+      "logos": [
+        "/assets/logos/impact/about1.svg",
+        "/assets/logos/impact/about2.svg"
+      ],
+      "descriptions": [
+        "<b>IMPaCT</b> (Infrastructure for Precision Medicine associated with Science and Technology) is a national initiative designed to support the implementation of precision medicine in Spain’s healthcare system. Its goal is to ensure high scientific and technical standards, promote equitable access, and make better use of available resources to improve healthcare outcomes. The programme is structured around three strategic axes: predictive medicine (Cohorts), genomic medicine (Genomics), and data science (Data).",
+        "<b>IMPaCT-Data</b>, the data science pillar, focuses on building an infrastructure that allows clinical, genomic, and imaging data to be integrated and analysed together. It aims to create a shared, interoperable environment where data from different institutions can be accessed and used in a coordinated and secure way, supporting both research and healthcare.",
+        "By connecting diverse data sources and providing tools for analysis, IMPaCT-Data helps generate knowledge that can improve decision-making and advance more personalised approaches to prevention, diagnosis, and treatment."
+      ],
+      "fundingOrgs": [
+        {
+          "title": "Funding Organizations",
+          "logos": [
+            "/assets/logos/impact/organization1.svg",
+            "/assets/logos/impact/organization2.svg",
+            "/assets/logos/impact/organization3.svg"
+          ]
+        }
+      ]
+    },
+    "showContactPage": false,
     "colors": {
       "primary": "#023452",
       "darkPrimary": "#023452",
       "secondary": "#f47d20",
       "tertiary": "#bebf32"
     },
-
     "logos": {
       "main": "/assets/logos/impact/main.svg",
       "founders": [
@@ -49,16 +71,29 @@
       ]
     },
     "commonFilters": {
-      "filterCategories": ["Demographics", "Cancer", "COVID"],
+      "filterCategories": [
+        "Demographics",
+        "Cancer",
+        "COVID"
+      ],
       "filterLabels": {
         "Demographics": [
           {
             "label": "Gender",
             "type": "gender-select",
             "options": [
-              { "label": "Female", "key": "Gender:F" },
-              { "label": "Male", "key": "Gender:M" },
-              { "label": "Unknown", "key": "Gender:U" }
+              {
+                "label": "Female",
+                "key": "Gender:F"
+              },
+              {
+                "label": "Male",
+                "key": "Gender:M"
+              },
+              {
+                "label": "Unknown",
+                "key": "Gender:U"
+              }
             ]
           },
           {
@@ -91,28 +126,41 @@
             "label": "Colon adenocarcinoma",
             "type": "ontology",
             "id": "NCIT:C4910",
-            "scopes": ["observed", "unobserved"]
+            "scopes": [
+              "observed",
+              "unobserved"
+            ]
           },
           {
             "key": "NCIT:C4872",
             "label": "Breast Cancer",
             "type": "ontology",
             "id": "NCIT:C4872",
-            "scopes": ["individual", "biosample", "cohort"]
+            "scopes": [
+              "individual",
+              "biosample",
+              "cohort"
+            ]
           },
           {
             "key": "NCIT:C15313",
             "label": "Radiation therapy",
             "type": "ontology",
             "id": "NCIT:C15313",
-            "scopes": ["cohorts"]
+            "scopes": [
+              "cohorts"
+            ]
           },
           {
             "key": "NCIT:C15632",
             "label": "Chemotherapy",
             "type": "ontology",
             "id": "NCIT:C15632",
-            "scopes": ["run", "individual", "cohort"]
+            "scopes": [
+              "run",
+              "individual",
+              "cohort"
+            ]
           },
           {
             "key": "NCIT:C27966",
